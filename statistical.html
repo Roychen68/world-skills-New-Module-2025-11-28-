@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Public Transport Query System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/bootstrap.css">
+</head>
+<body>
+<header class="d-flex">
+    <nav class="col-8 d-flex" id="logo">
+        <span class="logo">LOGO</span>
+        <h2>Public Transport Query System</h2>
+    </nav>
+    <nav class="col-4 align-content-end">
+        <button class="btn btn-outline-dark align-content-end" onclick="admin()">Site Management</button>
+        <button class="btn btn-outline-dark align-content-end" id="logout" onclick="logout()">Logout</button>
+    </nav>
+</header>
+<div id="app">
+    <div class="card w-75 mx-auto mt-5 p-3 d-flex gap-3 flex-row">
+        <a href="route.html" class="btn btn-outline-dark">Route Management</a>
+        <a href="bus.html" class="btn btn-outline-dark">Bus Management</a>
+        <a href="station.html" class="btn btn-outline-dark">Station Management</a>
+        <a href="basic.html" class="btn btn-outline-dark active">Form Management</a>
+    </div>
+    <div class="card w-75 mx-auto mt-3 d-flex flex-row p-2">
+        <div class="col-3 p-2 m-1 border-end">
+            <a href="basic.html" class="btn btn btn-outline-dark w-100 mb-2">Basic Settings</a>
+            <a href="response.html" class="btn btn btn-outline-dark w-100 mb-2" id="response">View Response</a>
+            <a href="statistical.html" class="btn btn btn-outline-dark w-100 mb-2 active">Statistical Data</a>
+        </div>
+        <div class="col-9 p-2">
+            <h3>Statistical Data
+            </h3>
+            <table class="table">
+                <tr>
+                    <th style="width: 50%">Count</th>
+                    <th style="width: 25%">Ratio(%)</th>
+                    <th style="width: 25%">Evaluation</th>
+                </tr>
+                <tr>
+                    <td>Very Dissatisfied</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Dissatisfied</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Neutral</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Satisfied</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Very Statisfied</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </table>
+            <h3>Bar Chart</h3>
+            <table class="table"></table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+<script src="js/jquery-3.7.1.js"></script>
+<script src="js/bootstrap.js"></script>
+<script src="js/vue.3.5.24.js"></script>
+<script src="js/app.js"></script>
+<script>
+    const {createApp} = Vue
+    createApp({
+        data() {
+            return {
+                form: {},
+                results: [],
+                file: "",
+                rates: {
+                    "Very Dissatisfied": 0,
+                    "Dissatisfied": 1,
+                    "Neutral": 2,
+                    "Satisfied": 3,
+                    "Very Satisfied": 4,
+                },
+                averages: [0,0,0,0,0]
+            }
+        },
+        methods: {
+            get() {
+                $.post("controllers/get.php", {action: "response"}, (res) => {
+                    const data = JSON.parse(res)
+                    data.forEach(({rates}) => {})
+                })
+            },
+        },
+        mounted() {
+            this.get()
+        }
+    }).mount("#app")
+</script>
